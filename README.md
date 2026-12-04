@@ -24,6 +24,7 @@ Get data Omnicomm LLS fuel sensors
 -->
 
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a port is used twice
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 - (iobroker-bot) Adapter requires node.js >= 20 now.
