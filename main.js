@@ -2,6 +2,7 @@
 const utils = require('@iobroker/adapter-core');
 const SerialPort = require('serialport');
 const InterByteTimeout = require('@serialport/parser-inter-byte-timeout');
+const { registerUsedResource } = require('./lib/usedResources');
 let adapter, serial, pollInterval, firststart = true, obj = {};
 let parser;
 
@@ -74,6 +75,10 @@ function main(){
             baudRate: parseInt(adapter.config.baud, 10) || 19200,
         });
         serial.on('open', () => {
+            registerUsedResource(adapter, 'serialPort', {
+                port: adapter.config.usbport,
+                baudRate: parseInt(adapter.config.baud, 10) || 19200,
+            }).catch(() => {});
             adapter.setState('info.connection', true, true);
             parser = serial.pipe(new InterByteTimeout({maxBufferSize: 512, interval: 500}));
             parser.on('data', (data) => {

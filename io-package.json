@@ -76,6 +76,7 @@
     "loglevel": "info",
     "tier": 2,
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "metering",
     "messagebox": true,
     "compact": true,
